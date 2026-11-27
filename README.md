@@ -1,5 +1,7 @@
 # Read Ellen White — Android releases
 
+**Download page: https://bytesandbriefs.github.io/read-ellen-white-releases/**
+
 Downloads for **Read Ellen White**, an offline Android reader for Ellen G. White EPUBs with a companion Bible (KJV and WEB).
 
 This repository holds release APKs only. The app checks its latest release once a day (you can turn that off in Settings) so it can offer updates.
