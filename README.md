@@ -8,7 +8,7 @@
 Free · offline · no account · Android 8 or newer</p>
 
 <p align="center">
-  <a href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest"><b>Download the latest APK</b></a>
+  <a href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest/download/lesser-light.apk"><b>Download the latest APK</b></a>
   &nbsp;·&nbsp;
   <a href="https://bytesandbriefs.github.io/read-ellen-white-releases/">Download page</a>
 </p>
@@ -31,7 +31,7 @@ Free · offline · no account · Android 8 or newer</p>
 
 ## Install
 
-1. On your Android phone, open the [latest release](https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest) and download the `.apk`.
+1. On your Android phone, open the [latest APK](https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest/download/lesser-light.apk) and open it when it has downloaded.
 2. Open the file. Android asks once to allow installs from your browser.
 3. Open Lesser Light and take the short tour. New versions arrive inside the app after that.
 
