@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read Ellen White for Android</title>
+<meta name="description" content="Ellen G. White’s books and the Bible, side by side. Offline, free, no account. Download the Android app.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Read Ellen White for Android">
+<meta property="og:description" content="Ellen G. White’s books and the Bible, side by side. Offline, free, no account.">
+<meta property="og:url" content="https://bytesandbriefs.github.io/read-ellen-white-releases/">
+<meta property="og:image" content="https://bytesandbriefs.github.io/read-ellen-white-releases/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Read Ellen White app: library and Bible screens">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bytesandbriefs.github.io/read-ellen-white-releases/preview.png">
+<meta name="theme-color" content="#F7EEE7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)">
+<style>
+  :root {
+    --bg: #F7EEE7; --surface: #FFF8F4; --text: #2F221D; --muted: #6B5048;
+    --accent: #8E4A36; --on-accent: #FFFFFF; --line: #E6D6CC;
+    --serif: Georgia, "Iowan Old Style", "Noto Serif", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #1C1613; --surface: #261E1A; --text: #F2E6DF; --muted: #CDB8AE; --accent: #FFB59E; --on-accent: #561F0F; --line: #3A2E29; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); }
+  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 600 18px var(--sans); }
+  .mark { width: 40px; height: 40px; border-radius: 50%; background: #2E3B32; display: grid; place-items: center; }
+  h1 { font: 700 clamp(36px, 7vw, 56px)/1.1 var(--serif); margin: 40px 0 12px; }
+  .lede { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+  .download { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 28px;
+    border-radius: 28px; background: var(--accent); color: var(--on-accent); font: 600 18px var(--sans); text-decoration: none; }
+  .download:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .meta { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+  h2 { font: 700 26px/1.2 var(--serif); margin: 48px 0 16px; }
+  ol.steps { padding-left: 22px; margin: 0; }
+  ol.steps li { margin: 8px 0; }
+  .shots { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x mandatory; }
+  .shots img { width: 220px; height: auto; border-radius: 20px; border: 1px solid var(--line); scroll-snap-align: start; flex: none; background: var(--surface); }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; margin: 0; }
+  .features li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+  .features b { display: block; font: 700 18px var(--serif); margin-bottom: 4px; }
+  .small { font-size: 14px; color: var(--muted); }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3c2 2.6 2 5.6 0 8.2c-2-2.6-2-5.6 0-8.2z" fill="#F2B84B"/><path d="M4 15.5c2.4-1.5 5-1.6 7.4-.5v5c-2.4-1.1-5-1-7.4.5z M20 15.5c-2.4-1.5-5-1.6-7.4-.5v5c2.4-1.1 5-1 7.4.5z" fill="#F3E9D2"/></svg>
+    </span>
+    Read Ellen White
+  </div>
+
+  <h1>Ellen G. White’s books and the Bible, side by side.</h1>
+  <p class="lede">A calm, offline reader for Android. Free, with no account, no ads and no tracking.</p>
+
+  <a class="download" id="download" href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest">
+    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+    <span id="download-label">Download the latest APK</span>
+  </a>
+  <p class="meta" id="meta">Android 8.0 or newer · about 12 MB</p>
+
+  <h2>Install in three steps</h2>
+  <ol class="steps">
+    <li>Tap <b>Download the latest APK</b> on your Android phone.</li>
+    <li>Open the downloaded file. The first time, Android asks you to allow installs from your browser: allow it.</li>
+    <li>Open Read Ellen White and follow the short tour. Updates arrive inside the app after that.</li>
+  </ol>
+
+  <h2>A look inside</h2>
+  <div class="shots" role="list">
+    <img role="listitem" src="library.webp" width="540" height="1127" alt="Library with today's verse, today's devotional reading and continue reading" loading="lazy">
+    <img role="listitem" src="reader.webp" width="540" height="1127" alt="Reading Steps to Christ with a marked place" loading="lazy">
+    <img role="listitem" src="bible.webp" width="540" height="1127" alt="Bible with the M'Cheyne reading plan" loading="lazy">
+    <img role="listitem" src="getbooks.webp" width="540" height="1127" alt="Get books: download Ellen White's books in one tap" loading="lazy">
+    <img role="listitem" src="topics.webp" width="540" height="1127" alt="Topic index for Sabbath across the Bible and books" loading="lazy">
+  </div>
+
+  <h2>What it does</h2>
+  <ul class="features">
+    <li><b>51 books, one tap</b>Download Ellen White’s books straight from the Ellen G. White Estate, or open your own EPUB files.</li>
+    <li><b>The Bible built in</b>KJV and WEB, with reading plans including M’Cheyne’s one-year calendar.</li>
+    <li><b>Scripture links</b>References in the books open the verse, and verses show where Ellen White quotes them.</li>
+    <li><b>Study</b>Highlights, notes, notebooks, sermon outlines and a topic index across everything you have.</li>
+    <li><b>Devotionals</b>Today’s reading on the home screen, with a gentle catch-up for missed days.</li>
+    <li><b>Sabbath reminder</b>Optional: a notice before Friday sunset, worked out on your phone.</li>
+  </ul>
+
+  <footer>
+    <p class="small">Read Ellen White is an independent, non-commercial app. It is not produced, approved or endorsed by the Ellen G. White Estate, Inc. Books are downloaded from the Estate’s <a href="https://egwwritings.org">EGW Writings</a> service for personal reading; rights in those editions remain with the Ellen G. White Estate. Bible texts: KJV and World English Bible, public domain (KJV rights in the UK are vested in the Crown).</p>
+    <p class="small">Your books, notes and highlights stay on your phone. The app goes online only to download books you choose and to check for updates. <a href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases">All releases</a></p>
+  </footer>
+</main>
+<script>
+  // Point the button straight at the newest APK; the link above is the fallback.
+  fetch("https://api.github.com/repos/BytesAndBriefs/read-ellen-white-releases/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (release) {
+      if (!release) return;
+      var apk = (release.assets || []).find(function (a) { return /\.apk$/.test(a.name); });
+      if (!apk) return;
+      document.getElementById("download").href = apk.browser_download_url;
+      document.getElementById("download-label").textContent = "Download version " + release.tag_name.replace(/^v/, "");
+      document.getElementById("meta").textContent = "Android 8.0 or newer · " + (apk.size / 1048576).toFixed(1) + " MB";
+    })
+    .catch(function () {});
+</script>
+</body>
+</html>
