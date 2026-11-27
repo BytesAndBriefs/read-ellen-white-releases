@@ -1,19 +1,52 @@
-# Lesser Light — Android releases (formerly Read Ellen White)
+<p align="center">
+  <img src="favicon.svg" width="96" height="96" alt="Lesser Light app icon: a lamp before an open Bible">
+</p>
 
-**Download page: https://bytesandbriefs.github.io/read-ellen-white-releases/**
+<h1 align="center">Lesser Light</h1>
 
-Downloads for **Lesser Light** (formerly Read Ellen White), an offline Android reader for Ellen G. White EPUBs with a companion Bible (KJV and WEB).
+<p align="center"><b>An Android reader for Ellen G. White’s books, with the Bible built in.</b><br>
+Free · offline · no account · Android 8 or newer</p>
 
-This repository holds release APKs only. The app checks its latest release once a day (you can turn that off in Settings) so it can offer updates.
+<p align="center">
+  <a href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest"><b>Download the latest APK</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://bytesandbriefs.github.io/read-ellen-white-releases/">Download page</a>
+</p>
+
+<p align="center">
+  <img src="img/library.webp" width="200" alt="Library with today's verse and today's devotional reading">
+  <img src="img/reader.webp" width="200" alt="Steps to Christ open in the reader">
+  <img src="img/getbooks.webp" width="200" alt="Get books: a shelf of 51 books">
+  <img src="img/share.webp" width="200" alt="A quote from Steps to Christ on a portrait of Ellen White">
+</p>
+
+## What it does
+
+- **51 books, one tap each.** Steps to Christ, The Desire of Ages, The Great Controversy, fourteen devotionals and all nine volumes of the Testimonies, downloaded straight from the Ellen G. White Estate’s EGW Writings service. Your own EPUB files open too.
+- **The Bible inside her books.** The King James Version and the World English Bible are built in. Every Scripture reference in a book opens the verse, and selecting a verse shows each passage where she quotes it.
+- **Study tools.** Five Bible reading plans (including M’Cheyne’s one-year calendar), a topic index across the Bible and your books, notebooks that turn into sermon outlines, highlights and notes.
+- **Devotionals by date.** Today’s reading waits on the home screen, with a catch-up for missed days.
+- **Quote pictures.** Share a passage on one of five illustrated portraits of Ellen White, a photograph or plain paper, always with the book and page.
+- **Sabbath reminder.** Optional: a notice before Friday sunset, worked out on your phone.
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) on your phone and download the `.apk`.
-2. Open it. Android asks once to allow installs from your browser or Files app.
-3. Later updates can be installed from inside the app.
+1. On your Android phone, open the [latest release](https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest) and download the `.apk`.
+2. Open the file. Android asks once to allow installs from your browser.
+3. Open Lesser Light and take the short tour. New versions arrive inside the app after that.
 
-Requires Android 8.0 or newer.
+**Had Read Ellen White (version 1.0.x)?** Export a backup in its Settings, restore it in Lesser Light, then uninstall the old app.
 
-## Privacy
+## Questions
 
-No account, no analytics, no ads. Your books, notes and highlights stay on your phone. The only network request is the optional update check against this repository.
+**Is it safe to install an APK?** Each version is signed with the same key, and Android refuses an update signed by anyone else. The app also checks every download against its published checksum. Install only from this repository or its download page.
+
+**Does it need internet?** Only to download a book or check for updates. Reading, search, notes and the Bible work offline. There is no account, no analytics and no ads.
+
+**Is there an iPhone version?** No, Android only.
+
+## Notice
+
+Lesser Light is an independent, non-commercial app. It is not produced, approved or endorsed by the Ellen G. White Estate, Inc. Books are downloaded from the Estate’s EGW Writings service for personal reading; rights in those editions remain with the Ellen G. White Estate. Ellen G. White®, EGW® and EGW Writings® are trademarks of the Ellen G. White Estate, Inc. Bible texts: King James Version and World English Bible, public domain (KJV rights in the UK are vested in the Crown).
+
+This repository holds release APKs and the download page only.

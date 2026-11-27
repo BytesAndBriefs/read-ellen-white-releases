@@ -1,119 +1,348 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="pill" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lesser Light for Android</title>
-<meta name="description" content="Ellen G. White’s books and the Bible, side by side. Offline, free, no account. Download the Android app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lesser Light: an Android reader for Ellen G. White’s books</title>
+<meta name="description" content="Download 51 of Ellen G. White’s books in one tap and read them beside the King James and World English Bibles. Free, offline, no account.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Lesser Light for Android">
-<meta property="og:description" content="Ellen G. White’s books and the Bible, side by side. Offline, free, no account.">
+<meta property="og:title" content="Lesser Light: Ellen G. White’s books and the Bible on Android">
+<meta property="og:description" content="51 books in one tap, the Bible built in, notes and reading plans. Free and offline.">
 <meta property="og:url" content="https://bytesandbriefs.github.io/read-ellen-white-releases/">
 <meta property="og:image" content="https://bytesandbriefs.github.io/read-ellen-white-releases/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Lesser Light app: library and Bible screens">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bytesandbriefs.github.io/read-ellen-white-releases/preview.png">
-<meta name="theme-color" content="#F7EEE7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1613" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7eee7">
+<link rel="canonical" href="https://bytesandbriefs.github.io/read-ellen-white-releases/">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
 <style>
-  :root {
-    --bg: #F7EEE7; --surface: #FFF8F4; --text: #2F221D; --muted: #6B5048;
-    --accent: #8E4A36; --on-accent: #FFFFFF; --line: #E6D6CC;
-    --serif: Georgia, "Iowan Old Style", "Noto Serif", serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+:root {
+  --p-bg: #f7eee7; --p-surface: #fff8f4; --p-ink: #2f221d; --p-muted: #6b5048;
+  --p-accent: #8e4a36; --p-accent-ink: #f7eee7; --p-action: #8e4a36; --p-action-ink: #f7eee7;
+  --p-inv-bg: #2f221d; --p-inv-surface: #3b2e29; --p-inv-ink: #f7eee7; --p-inv-muted: #a59a93;
+  --p-inv-accent: #f7eee7; --p-inv-accent-ink: #2f221d; --p-inv-action: #f7eee7; --p-inv-action-ink: #2f221d;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.028em;
+  --display-tracking-xl: -0.036em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/counter-rolls/moment.js">
+<link rel="stylesheet" href="assets/moments/counter-rolls/moment.css">
+<style>
+  .logo-mark { width: 28px; height: 28px; border-radius: 8px; flex: none; }
+  /* a phone around a real screenshot (page CSS: inside a visual) */
+  .phone { position: relative; background: #2b201c; padding: 8px; border-radius: 34px;
+    box-shadow: 0 30px 60px -30px rgb(47 34 29 / .45), 0 0 0 1px rgb(0 0 0 / .08); }
+  .phone > img { display: block; width: 100%; height: auto; border-radius: 26px; }
+  /* hero collage: the library phone and the day card on a warm lit ground */
+  .hero__art { background: radial-gradient(70% 60% at 20% 10%, #fff8f4, transparent 70%),
+    radial-gradient(60% 55% at 90% 100%, #ead7c6, transparent 70%), #f1e4d8; }
+  .hero__art > .phone { position: absolute; left: var(--s-8); top: var(--s-8); width: min(320px, 52%); }
+  .hero__art > .ly-piece--note { right: var(--s-6); bottom: var(--s-8); left: auto; width: 300px; z-index: 2; }
+  .day, .mini { background: #fff8f4; border-radius: 18px; padding: 16px 18px; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 18px 36px -20px rgb(47 34 29 / .5); color: #3b2e29; font: 400 14px/1.4 var(--font-text); }
+  .day__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .day__head b, .mini b { font-weight: 500; color: #2f221d; }
+  .day__head span { font-size: 13px; color: #6b5048; }
+  .day__line { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid rgb(0 0 0 / .06); }
+  .day__line i, .mini i { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #8e4a36; color: #fff8f4; font-style: normal; font-size: 12px; font-weight: 700; }
+  .day__line i.sun, .mini i.sun { background: #f2b84b; color: #2f221d; }
+  .day__line b { font-weight: 500; color: #2f221d; }
+  @media (max-width: 1023px) {
+    .hero__art { min-height: 320px; }
+    .hero__art > .phone { left: var(--s-6); top: var(--s-6); width: 44%; }
+    .hero__art > .ly-piece--note { right: var(--s-4); bottom: var(--s-6); width: 260px; }
   }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #1C1613; --surface: #261E1A; --text: #F2E6DF; --muted: #CDB8AE; --accent: #FFB59E; --on-accent: #561F0F; --line: #3A2E29; }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 var(--sans); }
-  main { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
-  .brand { display: flex; align-items: center; gap: 12px; font: 600 18px var(--sans); }
-  .mark { width: 40px; height: 40px; border-radius: 50%; background: #2E3B32; display: grid; place-items: center; }
-  h1 { font: 700 clamp(36px, 7vw, 56px)/1.1 var(--serif); margin: 40px 0 12px; }
-  .lede { font-size: 20px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
-  .download { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 28px;
-    border-radius: 28px; background: var(--accent); color: var(--on-accent); font: 600 18px var(--sans); text-decoration: none; }
-  .download:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  .meta { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
-  h2 { font: 700 26px/1.2 var(--serif); margin: 48px 0 16px; }
-  ol.steps { padding-left: 22px; margin: 0; }
-  ol.steps li { margin: 8px 0; }
-  .shots { display: flex; gap: 16px; overflow-x: auto; padding: 4px 2px 12px; scroll-snap-type: x mandatory; }
-  .shots img { width: 220px; height: auto; border-radius: 20px; border: 1px solid var(--line); scroll-snap-align: start; flex: none; background: var(--surface); }
-  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; margin: 0; }
-  .features li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
-  .features b { display: block; font: 700 18px var(--serif); margin-bottom: 4px; }
-  .small { font-size: 14px; color: var(--muted); }
-  a { color: var(--accent); }
-  footer { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 639px) { .hero__art { min-height: 240px; } .hero__art > .phone { width: 62%; left: var(--s-4); top: var(--s-4); } .nav:not(.is-open) .nav__bar > .nav__actions { display: none !important; } .nav:not(.is-open) .nav__toggle { margin-left: auto; } }
+  /* splits: words on columns 1-5, one phone from column 7 */
+  .shot { display: grid; place-items: center; }
+  .shot .phone { width: min(300px, 78%); }
+  .split-points { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+  .split-points li { padding-left: 26px; position: relative; }
+  .split-points li::before { content: ""; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  /* the study cards */
+  #study .panel { --p-h: 330px; background: #f1e4d8; }
+  #study .panel img.frame__img { object-fit: cover; object-position: 50% 0; }
+  .outline h4 { font: 500 15px/1.3 var(--font-text); margin: 0 0 6px; color: #2f221d; }
+  .outline p { margin: 8px 0 0; }
+  .outline .pt { font-family: Georgia, serif; color: #8e4a36; margin-right: 6px; }
+  .outline .src { display: block; font-size: 12px; letter-spacing: .04em; color: #8e4a36; margin-top: 2px; }
+  .devo { display: flex; gap: 14px; align-items: center; }
+  .devo__date { width: 56px; height: 64px; border-radius: 12px; background: #ffdbcf; color: #3b1810; display: grid; place-content: center; text-align: center; flex: none; }
+  .devo__date small { font-size: 11px; letter-spacing: .08em; }
+  .devo__date b { font: 400 24px/1 Georgia, serif; color: #3b1810; }
+  .devo__text small { display: block; color: #8e4a36; font-size: 12px; }
+  .devo__text b { display: block; font: 500 16px/1.3 Georgia, serif; }
+  .devo__text span { font-size: 12px; color: #6b5048; }
+  @media (max-width: 639px) { #study .panel { --p-h: 180px; } }
+  /* inside: two small app cards beside the figures */
+  .minis { display: grid; gap: var(--s-3); }
+  .mini { display: flex; gap: 12px; align-items: center; }
+  /* install steps: the number above its words, so every line starts on the column */
+  .steps { counter-reset: step; display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  .steps li { counter-increment: step; display: grid; gap: var(--s-2); }
+  .steps li::before { content: counter(step); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink, #f7eee7); font: 500 17px/1 var(--font-display); }
+  .steps b { font-weight: 500; }
+  .app-icon { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 24px 48px -24px rgb(47 34 29 / .5); }
 </style>
 </head>
 <body>
-<main>
-  <div class="brand">
-    <span class="mark" aria-hidden="true">
-      <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 3c2 2.6 2 5.6 0 8.2c-2-2.6-2-5.6 0-8.2z" fill="#F2B84B"/><path d="M4 15.5c2.4-1.5 5-1.6 7.4-.5v5c-2.4-1.1-5-1-7.4.5z M20 15.5c-2.4-1.5-5-1.6-7.4-.5v5c2.4-1.1 5-1 7.4.5z" fill="#F3E9D2"/></svg>
-    </span>
-    Lesser Light
+<!-- type: software
+     deal: hero collage, nav nav-cards (menu as link columns: no screenshot twice), close close-type, footer footer-statement, rhythm surface-pairs, buttons pill, mark initial (the app's own logo used instead), grounds none
+     palette: the app's own colours via start.mjs brand (the dealt teal-on-paper clashes with the app's warm paper and terracotta UI); type instrument
+     moments: counter-rolls in #inside (real figures: books, verses, plans, days) -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img class="logo-mark" src="favicon.svg" alt="" width="28" height="28">Lesser Light</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item">
+        <a class="nav__link" href="#books">Features <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3"><p class="t-label">Reading</p><a href="#books">Books<span>51 titles, one tap each</span></a><a href="#bible">Bible<span>References open the verse</span></a></div>
+            <div class="menu-col span-3"><p class="t-label">Study</p><a href="#study">Plans and topics<span>M’Cheyne and four more</span></a><a href="#share">Quote pictures<span>Five portraits to choose from</span></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#install">Install</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Questions</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary js-apk" href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest">Download the APK</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
+</header>
 
-  <h1>Ellen G. White’s books and the Bible, side by side.</h1>
-  <p class="lede">A calm, offline reader for Android. Free, with no account, no ads and no tracking. Named after her own words: “a lesser light to lead men and women to the greater light”.</p>
+<main id="top">
+  <section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">A reader app for Ellen G. White’s books</h1>
+        <p class="hero__lead">Download any of 51 of her books in one tap and read them beside the King James and World English Bibles, on any Android phone.</p>
+        <div class="btn-row"><a class="btn btn--primary js-apk" href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest">Download the APK<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#install">See how to install</a></div>
+        <p class="hero__proof">Free · Android 8 or newer · <span class="js-size">12.9 MB</span></p>
+      </div>
+      <div class="hero__art span-6 start-7" role="img" aria-label="Lesser Light's library with today's verse and today's devotional reading">
+        <div class="phone" aria-hidden="true"><img src="img/library.webp" alt="" width="540" height="1127" fetchpriority="high"></div>
+        <div class="ly-piece ly-piece--note day" aria-hidden="true" data-ly-steps="700">
+          <div class="day__head"><b>Friday</b><span>27 November</span></div>
+          <div class="day__line" data-step><i>✓</i><span><b>Look Upon Christ</b>, today’s devotional</span></div>
+          <div class="day__line" data-step><i>✓</i><span><b>Genesis 1, Matthew 1</b>, M’Cheyne day 1</span></div>
+          <div class="day__line" data-step><i class="sun">☀</i><span>Sabbath begins at <b>18:26</b></span></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
 
-  <a class="download" id="download" href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest">
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-    <span id="download-label">Download the latest APK</span>
-  </a>
-  <p class="meta" id="meta">Android 8.0 or newer · about 12 MB</p>
+  <section class="section" id="books" aria-labelledby="books-h">
+    <div class="wrap grid">
+      <div class="span-5 split-col">
+        <h2 id="books-h">51 books, one tap each. <span class="muted">Straight from the White Estate’s library to your phone.</span></h2>
+        <ul class="split-points">
+          <li>Steps to Christ, The Desire of Ages, The Great Controversy and the other classics</li>
+          <li>Fourteen devotionals and all nine volumes of the Testimonies</li>
+          <li>About 1 MB each, then they read without internet</li>
+          <li>Your own EPUB files open as well</li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 shot"><div class="phone"><img src="img/getbooks.webp" alt="The Get books screen: a shelf of covers with download buttons and a search box" width="540" height="1127" loading="lazy"></div></div>
+    </div>
+  </section>
 
-  <h2>Install in three steps</h2>
-  <p class="small">Had “Read Ellen White”? Export a backup in its Settings first, restore it in Lesser Light, then uninstall the old app.</p>
-  <ol class="steps">
-    <li>Tap <b>Download the latest APK</b> on your Android phone.</li>
-    <li>Open the downloaded file. The first time, Android asks you to allow installs from your browser: allow it.</li>
-    <li>Open Lesser Light and follow the short tour. Updates arrive inside the app after that.</li>
-  </ol>
+  <section class="section" id="bible" aria-labelledby="bible-h">
+    <div class="wrap grid">
+      <div class="span-5 split-col">
+        <h2 id="bible-h">The Bible inside her books. <span class="muted">Every reference opens the verse.</span></h2>
+        <p class="t-lead">Tap Psalm 145:15 in Steps to Christ and the verse opens over the page. Select a verse in the Bible to see each passage where she quotes it.</p>
+        <ul class="split-points">
+          <li>King James Version and World English Bible, both built in</li>
+          <li>Mark the exact sentence where you stopped reading</li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 shot"><div class="phone"><img src="img/reader.webp" alt="Steps to Christ open in the reader, with a marked passage" width="540" height="1127" loading="lazy"></div></div>
+    </div>
+  </section>
 
-  <h2>A look inside</h2>
-  <div class="shots" role="list">
-    <img role="listitem" src="library.webp" width="540" height="1127" alt="Library with today's verse, today's devotional reading and continue reading" loading="lazy">
-    <img role="listitem" src="reader.webp" width="540" height="1127" alt="Reading Steps to Christ with a marked place" loading="lazy">
-    <img role="listitem" src="bible.webp" width="540" height="1127" alt="Bible with the M'Cheyne reading plan" loading="lazy">
-    <img role="listitem" src="getbooks.webp" width="540" height="1127" alt="Get books: download Ellen White's books in one tap" loading="lazy">
-    <img role="listitem" src="topics.webp" width="540" height="1127" alt="Topic index for Sabbath across the Bible and books" loading="lazy">
-  </div>
+  <section class="section g2 ground-surface" id="study" aria-labelledby="study-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="study-h">Study tools for personal and group study. <span class="muted">Plans, topics, outlines and devotionals.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Bible reading plans</h3>
+            <p>M’Cheyne’s one-year calendar and four shorter plans, with a tick for each reading.</p>
+            <div class="panel"><img class="frame__img" src="img/bible.webp" alt="Day 1 of the M’Cheyne plan with Genesis 1 ticked" loading="lazy" style="object-position:50% 30%"></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>A topic index for every book</h3>
+            <p>Sabbath, faith, the sanctuary or any word, counted in the Bible and in each book.</p>
+            <div class="panel"><img class="frame__img" src="img/topics.webp" alt="The topic index showing 146 Bible verses and 16 passages for Sabbath" loading="lazy"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Sermon outlines from notebooks</h3>
+          <p>Gather verses and quotes under your points, then share the outline as text.</p>
+          <div class="panel">
+            <div class="stage"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:32px"><div class="mini outline" style="display:block" aria-hidden="true">
+              <h4>God is love</h4>
+              <p><span class="pt">I.</span>God’s love gives<span class="src">TEXT · JOHN 3:16 (KJV)</span></p>
+              <p><span class="pt">II.</span>God’s love is His nature<span class="src">QUOTE · STEPS TO CHRIST, P. 9</span></p>
+            </div></div></div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Today’s devotional reading</h3>
+          <p>Each devotional’s reading for the date waits on the home screen, with a catch-up for missed days.</p>
+          <div class="panel">
+            <div class="stage"><div class="at-rise fit" style="--fit-max:360px;--ax:max(24px, 50% - 180px);--ay:48px"><div class="mini devo" aria-hidden="true">
+              <div class="devo__date"><small>NOV</small><b>27</b></div>
+              <div class="devo__text"><small>Today’s reading</small><b>Look Upon Christ: Assimilate His Image</b><span>Sons and Daughters of God</span></div>
+            </div></div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <h2>What it does</h2>
-  <ul class="features">
-    <li><b>51 books, one tap</b>Download Ellen White’s books straight from the Ellen G. White Estate, or open your own EPUB files.</li>
-    <li><b>The Bible built in</b>KJV and WEB, with reading plans including M’Cheyne’s one-year calendar.</li>
-    <li><b>Scripture links</b>References in the books open the verse, and verses show where Ellen White quotes them.</li>
-    <li><b>Study</b>Highlights, notes, notebooks, sermon outlines and a topic index across everything you have.</li>
-    <li><b>Devotionals</b>Today’s reading on the home screen, with a gentle catch-up for missed days.</li>
-    <li><b>Sabbath reminder</b>Optional: a notice before Friday sunset, worked out on your phone.</li>
-  </ul>
+  <section class="section" id="share" aria-labelledby="share-h">
+    <div class="wrap grid">
+      <div class="span-5 split-col">
+        <h2 id="share-h">Quote pictures to share. <span class="muted">Her words on her portrait, with the book and page.</span></h2>
+        <p class="t-lead">Select a passage, tap Share and pick a background: five illustrated portraits of Ellen White, six photographs or plain paper.</p>
+        <ul class="split-points">
+          <li>Every picture carries the author, book and page</li>
+          <li>Bible verses share the same way</li>
+        </ul>
+      </div>
+      <div class="span-6 start-7 shot"><div class="phone"><img src="img/share.webp" alt="A quote from Steps to Christ, page 6, set above a portrait of Ellen White" width="540" height="1128" loading="lazy"></div></div>
+    </div>
+  </section>
 
-  <footer>
-    <p class="small">Lesser Light is an independent, non-commercial app. It is not produced, approved or endorsed by the Ellen G. White Estate, Inc. Ellen G. White®, EGW® and EGW Writings® are trademarks of the Ellen G. White Estate, Inc., used here only to name the author and source. Books are downloaded from the Estate’s <a href="https://egwwritings.org">EGW Writings</a> service for personal reading; rights in those editions remain with the Ellen G. White Estate. Bible texts: KJV and World English Bible, public domain (KJV rights in the UK are vested in the Crown).</p>
-    <p class="small">Your books, notes and highlights stay on your phone. The app goes online only to download books you choose and to check for updates. <a href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases">All releases</a></p>
-  </footer>
+  <section class="section ground-surface" id="inside" aria-labelledby="inside-h">
+    <div class="wrap grid">
+      <div class="span-5 split-col">
+        <h2 id="inside-h">Inside Lesser Light</h2>
+        <p class="t-lead">No account and no ads. The app goes online only to download the books you choose and to check for updates.</p>
+        <p>Updates arrive inside the app, and an optional reminder tells you when the Sabbath begins at sunset where you live.</p>
+      </div>
+      <div class="span-6 start-7 stack-6">
+      <div class="stats" data-moment="counter-rolls">
+        <div class="stat"><p class="t-stat">51</p><p class="t-small muted">books to download</p></div>
+        <div class="stat"><p class="t-stat">31,102</p><p class="t-small muted">verses in the King James Version</p></div>
+        <div class="stat"><p class="t-stat">5</p><p class="t-small muted">Bible reading plans</p></div>
+        <div class="stat"><p class="t-stat">365</p><p class="t-small muted">days in M’Cheyne’s calendar</p></div>
+      </div>
+      <div class="minis" aria-hidden="true">
+        <div class="mini"><i>↓</i><span>Version 1.1.0 is available. <b>Download 12.9 MB</b></span></div>
+        <div class="mini"><i class="sun">☀</i><span>Sabbath begins <b>Friday at 18:26</b>, worked out on your phone</span></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install" aria-labelledby="install-h">
+    <div class="wrap grid">
+      <div class="span-5 split-col">
+        <h2 id="install-h">Install in three steps. <span class="muted">Android 8 or newer, <span class="js-size">12.9 MB</span>.</span></h2>
+        <ol class="steps">
+          <li><p><b>Download the APK</b> on the phone you will read on.</p></li>
+          <li><p><b>Open the file.</b> Android asks once to allow installs from your browser.</p></li>
+          <li><p><b>Open Lesser Light.</b> A short tour shows the app, and new versions arrive inside it.</p></li>
+        </ol>
+        <p class="t-small">Had Read Ellen White? Export a backup in its Settings, restore it in Lesser Light, then remove the old app.</p>
+      </div>
+      <div class="span-6 start-7 shot"><div class="phone"><img src="img/tour.webp" alt="The first page of the Lesser Light tour" width="540" height="1128" loading="lazy"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap grid">
+      <div class="span-5 split-col">
+        <h2 id="questions-h">Questions before you install</h2>
+        <img class="app-icon" src="favicon.svg" alt="The Lesser Light app icon: a lamp before an open Bible" width="120" height="120" loading="lazy">
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item"><h3>Is it safe to install an APK?</h3><p>Each version is signed with the same key, and Android refuses an update signed by anyone else. The app also checks every download against its published checksum.</p></div>
+        <div class="faq__item"><h3>Why is it not on Google Play?</h3><p>It is published here while it is tested. Updates still arrive inside the app.</p></div>
+        <div class="faq__item"><h3>Does it need internet?</h3><p>Only to download a book or check for updates. Reading, search, notes and the Bible work offline.</p></div>
+        <div class="faq__item"><h3>Does it cost anything?</h3><p>No. There is no price and no ads.</p></div>
+        <div class="faq__item"><h3>Where do the books come from?</h3><p>From the Ellen G. White Estate’s EGW Writings service. Lesser Light is independent and not made by the Estate.</p></div>
+        <div class="faq__item"><h3>Is there an iPhone version?</h3><p>No. Lesser Light is for Android only.</p></div>
+      </div>
+    </div>
+  </section>
 </main>
+
+<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Download Lesser Light</h2>
+        <p>Free, Android 8 or newer, <span class="js-size">12.9 MB</span>.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide js-apk" href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest">Download the APK<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><img class="logo-mark" src="favicon.svg" alt="" width="28" height="28">Lesser Light</a>
+          <p class="footer__lede">An offline Android reader for Ellen G. White’s books and the Bible.</p>
+        </div>
+        <div class="span-3 footer__col"><h3>App</h3><ul><li><a href="#books">Books</a></li><li><a href="#bible">Bible</a></li><li><a href="#study">Study</a></li><li><a href="#share">Quote pictures</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Help</h3><ul><li><a href="#install">Install</a></li><li><a href="#questions">Questions</a></li><li><a href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases">All versions</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Share</h3><ul><li><a href="https://wa.me/?text=Lesser%20Light%3A%20Ellen%20G.%20White%E2%80%99s%20books%20and%20the%20Bible%20on%20Android%2C%20free%20and%20offline.%20https%3A%2F%2Fbytesandbriefs.github.io%2Fread-ellen-white-releases%2F">Send on WhatsApp</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Lesser Light. Not produced or endorsed by the Ellen G. White Estate, Inc. Ellen G. White®, EGW® and EGW Writings® are its trademarks.</span>
+      </div>
+    </div>
+  </div>
+</footer>
 <script>
-  // Point the button straight at the newest APK; the link above is the fallback.
+  // The download buttons go straight to the newest APK; the releases page is the fallback.
   fetch("https://api.github.com/repos/BytesAndBriefs/read-ellen-white-releases/releases/latest")
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (release) {
-      if (!release) return;
-      var apk = (release.assets || []).find(function (a) { return /\.apk$/.test(a.name); });
+      var apk = release && (release.assets || []).find(function (a) { return /\.apk$/.test(a.name); });
       if (!apk) return;
-      document.getElementById("download").href = apk.browser_download_url;
-      document.getElementById("download-label").textContent = "Download version " + release.tag_name.replace(/^v/, "");
-      document.getElementById("meta").textContent = "Android 8.0 or newer · " + (apk.size / 1048576).toFixed(1) + " MB";
+      document.querySelectorAll(".js-apk").forEach(function (a) { a.href = apk.browser_download_url; });
+      var mb = (apk.size / 1048576).toFixed(1) + " MB";
+      document.querySelectorAll(".js-size").forEach(function (s) { s.textContent = mb; });
     })
     .catch(function () {});
 </script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/moments/moments.js"></script>
 </body>
 </html>
