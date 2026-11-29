@@ -14,8 +14,12 @@ Free · offline · no account · Android 8 or newer</p>
 </p>
 
 <p align="center">
-  <img src="img/library.webp" width="200" alt="Library with today's verse and today's devotional reading">
-  <img src="img/reader.webp" width="200" alt="Steps to Christ open in the reader">
+  <img src="img/library.webp" width="200" alt="Library: continue reading, today's devotional and verse, your books and what to start next">
+  <img src="img/reader.webp" width="200" alt="Steps to Christ, chapter 1, with reading progress: Chapter 1 of 13, 8 minutes left">
+  <img src="img/calendar.webp" width="200" alt="Devotional calendar: pick a month and a day, see its title, and read it">
+</p>
+<p align="center">
+  <img src="img/bible.webp" width="200" alt="The Bible tab with the M'Cheyne reading plan, day 1">
   <img src="img/getbooks.webp" width="200" alt="Get books: a shelf of 51 books">
   <img src="img/share.webp" width="200" alt="A quote from Steps to Christ on a portrait of Ellen White">
 </p>
@@ -25,7 +29,8 @@ Free · offline · no account · Android 8 or newer</p>
 - **51 books, one tap each.** Steps to Christ, The Desire of Ages, The Great Controversy, fourteen devotionals and all nine volumes of the Testimonies, downloaded straight from the Ellen G. White Estate’s EGW Writings service. Your own EPUB files open too.
 - **The Bible inside her books.** The King James Version and the World English Bible are built in. Every Scripture reference in a book opens the verse, and selecting a verse shows each passage where she quotes it.
 - **Study tools.** Five Bible reading plans (including M’Cheyne’s one-year calendar), a topic index across the Bible and your books, notebooks that turn into sermon outlines, highlights and notes.
-- **Devotionals by date.** Today’s reading waits on the home screen, with a catch-up for missed days.
+- **Devotionals by date.** Today’s reading waits on the home screen, and a calendar opens any day of the year in two taps, with the days you have read ticked.
+- **Clear reading progress.** The chapter you are in, minutes left, and how much of the book remains, at the foot of every page.
 - **Quote pictures.** Share a passage on one of five illustrated portraits of Ellen White, a photograph or plain paper, always with the book and page.
 - **Sabbath reminder.** Optional: a notice before Friday sunset, worked out on your phone.
 
