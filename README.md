@@ -14,13 +14,13 @@ Free · offline · no account · Android 8 or newer</p>
 </p>
 
 <p align="center">
-  <img src="img/library.webp" width="200" alt="Library: continue reading, today's devotional and verse, your books and what to start next">
+  <img src="img/library.webp" width="200" alt="Library: continue reading, then Today cards for the devotional (Nov 29) and the verse of the day, your books and what to start next">
   <img src="img/reader.webp" width="200" alt="Steps to Christ, chapter 1, with reading progress: Chapter 1 of 13, 8 minutes left">
   <img src="img/calendar.webp" width="200" alt="Devotional calendar: pick a month and a day, see its title, and read it">
 </p>
 <p align="center">
   <img src="img/bible.webp" width="200" alt="The Bible tab with the M'Cheyne reading plan, day 1">
-  <img src="img/getbooks.webp" width="200" alt="Get books: a shelf of 51 books">
+  <img src="img/getbooks.webp" width="200" alt="Get books: filters with counts (All 51, Classics 14, Devotionals 14) above a shelf of covers">
   <img src="img/share.webp" width="200" alt="A quote from Steps to Christ on a portrait of Ellen White">
 </p>
 
