@@ -31,7 +31,7 @@
 <style>
 :root {
   --p-bg: #f7eee7; --p-surface: #fff8f4; --p-ink: #2f221d; --p-muted: #6b5048;
-  --p-accent: #8e4a36; --p-accent-ink: #f7eee7; --p-action: #8e4a36; --p-action-ink: #f7eee7;
+  --p-accent: #2f4a3a; --p-accent-ink: #f6efe4; --p-action: #2f4a3a; --p-action-ink: #f7eee7;
   --p-inv-bg: #2f221d; --p-inv-surface: #3b2e29; --p-inv-ink: #f7eee7; --p-inv-muted: #a59a93;
   --p-inv-accent: #f7eee7; --p-inv-accent-ink: #2f221d; --p-inv-action: #f7eee7; --p-inv-action-ink: #2f221d;
   --font-display: "Instrument Sans", system-ui, sans-serif;
@@ -60,7 +60,7 @@
   .phone > img { display: block; width: 100%; height: auto; border-radius: 26px; }
   /* hero collage: the library phone and the day card on a warm lit ground */
   .hero__art { background: radial-gradient(70% 60% at 20% 10%, #fff8f4, transparent 70%),
-    radial-gradient(60% 55% at 90% 100%, #ead7c6, transparent 70%), #f1e4d8; }
+    radial-gradient(60% 55% at 90% 100%, #d3e4d6, transparent 70%), #efe6d6; }
   .hero__art > .phone { position: absolute; left: var(--s-8); top: var(--s-8); width: min(320px, 52%); }
   .hero__art > .ly-piece--note { right: var(--s-6); bottom: var(--s-8); left: auto; width: 300px; z-index: 2; }
   .day, .mini { background: #fff8f4; border-radius: 18px; padding: 16px 18px; box-shadow: 0 0 0 1px rgb(0 0 0 / .06), 0 18px 36px -20px rgb(47 34 29 / .5); color: #3b2e29; font: 400 14px/1.4 var(--font-text); }
@@ -145,13 +145,13 @@
         <h1 id="hero-h">A reader app for Ellen G. White’s books</h1>
         <p class="hero__lead">Download any of 51 of her books in one tap and read them beside the King James and World English Bibles, on any Android phone.</p>
         <div class="btn-row"><a class="btn btn--primary js-apk" href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest/download/lesser-light.apk">Download the APK<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#install">See how to install</a></div>
-        <p class="hero__proof">Free · Android 8 or newer · <span class="js-size">12.9 MB</span></p>
+        <p class="hero__proof">Free · Android 8 or newer · <span class="js-size">13.2 MB</span></p>
       </div>
       <div class="hero__art span-6 start-7" role="img" aria-label="Lesser Light's library with today's verse and today's devotional reading">
         <div class="phone" aria-hidden="true"><img src="img/library.webp" alt="" width="540" height="1127" fetchpriority="high"></div>
         <div class="ly-piece ly-piece--note day" aria-hidden="true" data-ly-steps="700">
-          <div class="day__head"><b>Friday</b><span>27 November</span></div>
-          <div class="day__line" data-step><i>✓</i><span><b>Look Upon Christ</b>, today’s devotional</span></div>
+          <div class="day__head"><b>Today</b><span>in Lesser Light</span></div>
+          <div class="day__line" data-step><i>✓</i><span><b>Your devotional</b> for the date</span></div>
           <div class="day__line" data-step><i>✓</i><span><b>Genesis 1, Matthew 1</b>, M’Cheyne day 1</span></div>
           <div class="day__line" data-step><i class="sun">☀</i><span>Sabbath begins at <b>18:26</b></span></div>
         </div>
@@ -184,7 +184,7 @@
           <li>Mark the exact sentence where you stopped reading</li>
         </ul>
       </div>
-      <div class="span-6 start-7 shot"><div class="phone"><img src="img/reader.webp" alt="Steps to Christ open in the reader, with a marked passage" width="540" height="1127" loading="lazy"></div></div>
+      <div class="span-6 start-7 shot"><div class="phone"><img src="img/reader.webp" alt="Chapter 1 of Steps to Christ, with its title, small capitals and a Bible reference" width="540" height="1127" loading="lazy"></div></div>
     </div>
   </section>
 
@@ -243,7 +243,7 @@
           <li>Bible verses share the same way</li>
         </ul>
       </div>
-      <div class="span-6 start-7 shot"><div class="phone"><img src="img/share.webp" alt="A quote from Steps to Christ, page 6, set above a portrait of Ellen White" width="540" height="1128" loading="lazy"></div></div>
+      <div class="span-6 start-7 shot"><div class="phone"><img src="img/share.webp" alt="A quote from Steps to Christ, page 10, set above a portrait of Ellen White" width="540" height="1128" loading="lazy"></div></div>
     </div>
   </section>
 
@@ -262,7 +262,7 @@
         <div class="stat"><p class="t-stat">365</p><p class="t-small muted">days in M’Cheyne’s calendar</p></div>
       </div>
       <div class="minis" aria-hidden="true">
-        <div class="mini"><i>↓</i><span>Version 1.1.0 is available. <b>Download 12.9 MB</b></span></div>
+        <div class="mini"><i>↓</i><span>A new version is available. <b>Download</b></span></div>
         <div class="mini"><i class="sun">☀</i><span>Sabbath begins <b>Friday at 18:26</b>, worked out on your phone</span></div>
       </div>
       </div>
@@ -272,15 +272,15 @@
   <section class="section" id="install" aria-labelledby="install-h">
     <div class="wrap grid">
       <div class="span-5 split-col">
-        <h2 id="install-h">Install in three steps. <span class="muted">Android 8 or newer, <span class="js-size">12.9 MB</span>.</span></h2>
+        <h2 id="install-h">Install in three steps. <span class="muted">Android 8 or newer, <span class="js-size">13.2 MB</span>.</span></h2>
         <ol class="steps">
           <li><p><b>Download the APK</b> on the phone you will read on.</p></li>
           <li><p><b>Open the file.</b> Android asks once to allow installs from your browser.</p></li>
-          <li><p><b>Open Lesser Light.</b> A short tour shows the app, and new versions arrive inside it.</p></li>
+          <li><p><b>Open Lesser Light.</b> A guided tour points out each control, and new versions arrive inside the app.</p></li>
         </ol>
         <p class="t-small">Had Read Ellen White? Export a backup in its Settings, restore it in Lesser Light, then remove the old app.</p>
       </div>
-      <div class="span-6 start-7 shot"><div class="phone"><img src="img/tour.webp" alt="The first page of the Lesser Light tour" width="540" height="1128" loading="lazy"></div></div>
+      <div class="span-6 start-7 shot"><div class="phone"><img src="img/tour.webp" alt="The guided tour pointing at the button for getting books" width="540" height="1128" loading="lazy"></div></div>
     </div>
   </section>
 
@@ -307,7 +307,7 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h">Download Lesser Light</h2>
-        <p>Free, Android 8 or newer, <span class="js-size">12.9 MB</span>.</p>
+        <p>Free, Android 8 or newer, <span class="js-size">13.2 MB</span>.</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide js-apk" href="https://github.com/BytesAndBriefs/read-ellen-white-releases/releases/latest/download/lesser-light.apk">Download the APK<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
     </div>
