@@ -76,7 +76,7 @@
     .hero__art > .phone { left: var(--s-6); top: var(--s-6); width: 44%; }
     .hero__art > .ly-piece--note { right: var(--s-4); bottom: var(--s-6); width: 260px; }
   }
-  @media (max-width: 639px) { .hero__art { min-height: 240px; } .hero__art > .phone { width: 62%; left: var(--s-4); top: var(--s-4); } .nav:not(.is-open) .nav__bar > .nav__actions { display: none !important; } .nav:not(.is-open) .nav__toggle { margin-left: auto; } }
+  @media (max-width: 639px) { .hero__art { min-height: 240px; } .hero__art > .phone { width: 62%; left: var(--s-4); top: var(--s-4); } .nav:not(.is-open) .nav__bar > .nav__actions { display: none !important; } .nav:not(.is-open) .nav__bar > .nav__actions + .nav__toggle { margin-left: auto !important; } }
   /* splits: words on columns 1-5, one phone from column 7 */
   .shot { display: grid; place-items: center; }
   .shot .phone { width: min(300px, 78%); }
