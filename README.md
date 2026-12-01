@@ -47,7 +47,7 @@ Free · offline · no account · Android 8 or newer</p>
 
 **Is it safe to install an APK?** Each version is signed with the same key, and Android refuses an update signed by anyone else. The app also checks every download against its published checksum. Install only from this repository or its download page.
 
-**Does it need internet?** Only to download a book or check for updates. Reading, search, notes and the Bible work offline. There is no account, no analytics and no ads.
+**Does it need internet?** Only to download a book or check for updates. Reading, search, notes and the Bible work offline. There is no account, no analytics and no ads. See the [privacy policy](https://bytesandbriefs.github.io/read-ellen-white-releases/privacy.html).
 
 **Is there an iPhone version?** No, Android only.
 
